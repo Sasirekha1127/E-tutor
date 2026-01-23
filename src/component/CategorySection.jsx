@@ -75,9 +75,11 @@ const categories = [
 
 export default function BrowseTopCategory() {
   return (
-    <section className="bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-24">
+    <div className="max-w-[1090px] mx-auto px-4 sm:px-6 lg:px-12">
+
+    <section className="bg-white py-12 sm:py-16">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-semibold text-center mb-12">
+        <h2 className="text-2xl sm:text-4xl font-semibold text-center mb-12">
           Browse Top Categories
         </h2>
 
@@ -111,5 +113,6 @@ export default function BrowseTopCategory() {
         </p>
       </div>
     </section>
+    </div>
   );
 }

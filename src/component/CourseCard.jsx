@@ -1,57 +1,78 @@
-import { Star } from "lucide-react";
+import { courses } from "../data/coursedata";
+import CourseCard from "../component/CourseCard";
+import { FiFilter, FiSearch } from "react-icons/fi";
 
-export default function CourseCard({ course }) {
-    return (
-        <div className="bg-white overflow-hidden border hover:shadow-md transition flex flex-col">
+export default function CourseList() {
+  return (
+    <section className="py-20 bg-[#F5F7FA]">
+      <div className="max-w-[1090px] mx-auto px-6">
 
-            {/* Image */}
-            <img
-                src={course.image}
-                alt={course.title}
-                className="w-full h-48 object-cover"
-            />
+        {/* ================= TOP FILTER BAR ================= */}
+        <div className="bg-white p-4 rounded-md shadow-sm mb-8">
 
-            {/* Content */}
-            <div className="p-4 flex flex-col flex-1">
+          {/* Top row */}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 
-                {/* Category + Price */}
-                <div className="flex items-center justify-between mb-3">
-                    <span
-                        className={`text-xs px-3 py-1 ${course.categoryColor}`}
-                    >
-                        {course.category}
-                    </span>
-                    <span className="font-semibold text-orange-500">
-                        {course.price}
-                    </span>
-                </div>
+            {/* Left side */}
+            <div className="flex flex-wrap items-center gap-4">
 
-                {/* Title (fixed height) */}
-                <h3 className="font-semibold text-gray-900 text-[16px] leading-[22px] line-clamp-2">
-                    {course.title}
-                </h3>
+              {/* Filter button */}
+              <button className="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded hover:bg-gray-100">
+                <FiFilter />
+                <span className="text-sm font-medium">Filter</span>
+                <span className="ml-1 bg-orange-100 text-orange-500 text-xs px-2 rounded">
+                  3
+                </span>
+              </button>
 
-
-                {/* Divider always at bottom */}
-                <div className="mt-auto pt-4">
-                    <div className="flex items-center border-t pt-4 justify-between text-sm text-gray-500">
-
-                        {/* Rating */}
-                        <div className="flex items-center gap-2">
-                            <Star className="w-4 h-4 fill-orange-400 text-orange-400" />
-                            <span className="font-medium text-gray-700">
-                                {course.rating}
-                            </span>
-                        </div>
-
-                        {/* Students */}
-                        <span>
-                            <span className="text-gray-800 font-medium">{course.studentsNumber}</span>{" "}
-                            <span className="text-gray-400 font-normal">{course.studentsLabel}</span>
-                        </span>
-                    </div>
-                </div>
+              {/* Search input */}
+              <div className="relative">
+                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="UI/UX Design"
+                  className="pl-10 pr-4 py-2 border border-gray-200 rounded w-[260px] focus:outline-none"
+                />
+              </div>
             </div>
+
+            {/* Right side */}
+            <div className="flex items-center gap-4 text-sm text-gray-500">
+              <span>Sort by:</span>
+              <select className="border border-gray-200 px-3 py-2 rounded focus:outline-none">
+                <option>Trending</option>
+                <option>Popular</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Suggestions + result count */}
+          <div className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-sm">
+
+            <p className="text-gray-500">
+              Suggestion:
+              <span className="text-orange-500 ml-2">user interface</span>,
+              <span className="text-orange-500 ml-2">user experience</span>,
+              <span className="text-orange-500 ml-2">web design</span>,
+              <span className="text-orange-500 ml-2">interface app</span>
+            </p>
+
+            <p className="text-gray-500">
+              {courses.length.toLocaleString()} results found for
+              <span className="font-medium"> “ui/ux design”</span>
+            </p>
+          </div>
         </div>
-    );
+
+        {/* ================= COURSE GRID ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
+          {courses.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
 }
