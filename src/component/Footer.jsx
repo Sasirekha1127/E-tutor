@@ -11,6 +11,7 @@ import GraduationCap from "../assets/homepage/GraduationCap.png";
 import AppIcon from "../assets/footer/app.png";
 import PlayIcon from "../assets/footer/play.png";
 
+
 export default function BottomSection() {
   return (
     <section className="bg-gray-900 text-white">
