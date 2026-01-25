@@ -8,8 +8,8 @@ import {
 } from "react-icons/fa";
 
 import GraduationCap from "../assets/homepage/GraduationCap.png"; 
-import AppIcon from "../assets/footer/app.png";
-import PlayIcon from "../assets/footer/play.png";
+import AppIcon from "../assets/Footer/app.png";
+import PlayIcon from "../assets/Footer/play.png";
 
 
 export default function BottomSection() {
