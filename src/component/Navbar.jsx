@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom"; // ✅ Import Link
 import { Bell, Heart, ShoppingCart, ChevronDown, Menu, X } from "lucide-react";
-import Graduation from "../assets/homepage/Graduationcap.png";
+import GraduationCap from "../assets/homepage/GraduationCap.png";
 import { CiSearch } from "react-icons/ci";
 
 export default function Navbar() {
@@ -12,11 +13,11 @@ export default function Navbar() {
       <div className="bg-gray-900 text-gray-300 text-sm">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-10">
           <nav className="hidden md:flex gap-6">
-            <a href="#" className="text-white">Home</a>
-            <a href="#" className="hover:text-white">Courses</a>
-            <a href="#" className="hover:text-white">About</a>
-            <a href="#" className="hover:text-white">Contact</a>
-            <a href="#" className="hover:text-white">Become an Instructor</a>
+            <Link to="/" className="text-white">Home</Link>
+            <Link to="/courses" className="hover:text-white">Courses</Link>
+            <Link to="/about" className="hover:text-white">About</Link>
+            <Link to="/contact" className="hover:text-white">Contact</Link>
+            <Link to="/instructor" className="hover:text-white">Become an Instructor</Link>
           </nav>
 
           <div className="flex items-center gap-4 text-xs">
@@ -37,7 +38,7 @@ export default function Navbar() {
           {/* Left */}
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 font-bold text-xl">
-              <img src={Graduation} alt="Logo" className="w-8 h-8 md:w-10 md:h-10" />
+              <img src={GraduationCap} alt="Logo" className="w-8 h-8 md:w-10 md:h-10" />
               <span>E-tutor</span>
             </div>
 
@@ -47,7 +48,6 @@ export default function Navbar() {
               <ChevronDown size={14} />
             </button>
 
-
             {/* Search */}
             <div className="relative hidden md:block">
               <input
@@ -55,7 +55,6 @@ export default function Navbar() {
                 placeholder="What do you want learn..."
                 className="w-48 md:w-72 pl-10 pr-4 py-2 border focus:outline-none"
               />
-
               <span className="absolute left-3 top-2.5 text-gray-400"><CiSearch size={20} /></span>
             </div>
           </div>
@@ -64,8 +63,8 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {/* Icons (hide on mobile) */}
             <div className="hidden md:flex items-center gap-5">
-              <Bell className="cursor-pointer" size={18}/>
-              <Heart className="cursor-pointer" size={18}/>
+              <Bell className="cursor-pointer" size={18} />
+              <Heart className="cursor-pointer" size={18} />
               <ShoppingCart className="cursor-pointer" size={18} />
             </div>
 
@@ -80,9 +79,13 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Toggle */}
-            <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <button
+              className="md:hidden p-2"
+              onClick={() => setMobileMenuOpen(prev => !prev)}
+            >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
+
           </div>
         </div>
 
@@ -90,11 +93,11 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <div className="md:hidden bg-white border-t px-4 py-4 space-y-3">
             <nav className="flex flex-col gap-2">
-              <a href="#" className="text-gray-800">Home</a>
-              <a href="#" className="text-gray-800">Courses</a>
-              <a href="#" className="text-gray-800">About</a>
-              <a href="#" className="text-gray-800">Contact</a>
-              <a href="#" className="text-gray-800">Become an Instructor</a>
+              <Link to="/" className="text-gray-800">Home</Link>
+              <Link to="/courses" className="text-gray-800">Courses</Link>
+              <Link to="/about" className="text-gray-800">About</Link>
+              <Link to="/contact" className="text-gray-800">Contact</Link>
+              <Link to="/instructor" className="text-gray-800">Become an Instructor</Link>
             </nav>
             <div className="flex flex-col gap-2 mt-2">
               <button className="px-4 py-2 text-orange-500 bg-orange-50 rounded-md w-full">

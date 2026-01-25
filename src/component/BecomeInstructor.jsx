@@ -5,7 +5,9 @@ export default function BecomeInstructor() {
     return (
         <div className="relative">
 
-            <section className="bg-[#F5F7FA] mx-auto px-6 sm:px-12 lg:px-32 pt-12 pb-32 flex flex-col lg:flex-row items-center gap-6 -mt-28 z-10 relative">
+            <section
+                className="bg-[#F5F7FA] mx-auto px-6 sm:px-12 lg:px-32 pt-12 pb-32 flex flex-col lg:flex-row items-center gap-6 -mt-16 /* mobilesm:-mt-24 /* tablet */ lg:-mt-28 /* desktop (original) */ z-10 relative"
+            >
 
                 {/* Left: Image */}
                 <div className="w-full lg:w-1/2 relative flex justify-center lg:justify-start">

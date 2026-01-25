@@ -1,12 +1,13 @@
+// src/pages/HomePage.jsx
 import Hero from "../component/Hero.jsx";
 import CategorySection from "../component/CategorySection.jsx";
 import BestSellingCourses from "../component/BestSellingCourses.jsx";
 import OurFeatureCourses from "../component/OurFeatureCourses.jsx";
 import Recentlyadded from "../component/Recentlyadded.jsx";
-import BecomeInstructor from "./BecomeInstructor.jsx";
-import TopInstructors from "./TopInstructor.jsx";
-import TrustedCompanies from "./TrustedCompanies.jsx";
-import Footer from "./Footer.jsx";
+import BecomeInstructor from "../component/BecomeInstructor.jsx";
+import TopInstructor from "../component/TopInstructor.jsx";
+import TrustedCompanies from "../component/TrustedCompanies.jsx";
+import Footer from "../component/Footer.jsx";
 
 export default function HomePage() {
   return (
@@ -16,10 +17,10 @@ export default function HomePage() {
       <BestSellingCourses />
       <OurFeatureCourses />
       <Recentlyadded />
-      <BecomeInstructor/>
-      <TopInstructors/>
-      <TrustedCompanies/>
-      <Footer/>
+      <BecomeInstructor />
+      <TopInstructor />
+      <TrustedCompanies />/
+      <Footer />
     </>
   );
 }

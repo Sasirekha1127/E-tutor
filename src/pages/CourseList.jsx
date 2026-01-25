@@ -1,29 +1,21 @@
-import { courses } from "../data/coursedata";
-import CourseCard from "../component/CourseCard";
+// src/components/CourseCard.jsx
+import CourseFilter from "../component/CourseFilter.jsx";
+import CourseCard from "../component/CourseCard.jsx";
 
-export default function CourseList() {
+export default function CourseCard({ course }) {
   return (
-    <section className="py-20 bg-[#F5F7FA]">
-      <div className="max-w-[1090px] mx-auto px-6">
-
-        {/* Title + Result count */}
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="text-2xl font-semibold">
-            UI/UX Design
-          </h2>
-          <p className="text-sm text-gray-500">
-            {courses.length.toLocaleString()} results found
-          </p>
-        </div>
-
-        {/* Course Grid (same as figma) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
-          {courses.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
-
+    <div className="bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition p-4 flex flex-col">
+      <img
+        src={course.image}
+        alt={course.title}
+        className="w-full h-40 object-cover rounded-md mb-3"
+      />
+      <h3 className="font-semibold text-lg mb-1 line-clamp-2">{course.title}</h3>
+      <p className="text-sm text-gray-500 mb-2">{course.tool}</p>
+      <div className="flex justify-between items-center mt-auto">
+        <span className="text-orange-500 font-semibold">{course.priceType}</span>
+        <span className="text-gray-400 text-sm">{course.duration}</span>
       </div>
-    </section>
+    </div>
   );
 }

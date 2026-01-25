@@ -7,14 +7,15 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 
-import appleStore from "../assets/footer/app.png";
-import playStore from "../assets/footer/play.png";
+import GraduationCap from "../assets/homepage/GraduationCap.png"; 
+import AppIcon from "../assets/footer/app.png";
+import PlayIcon from "../assets/footer/play.png";
 
 export default function BottomSection() {
   return (
     <section className="bg-gray-900 text-white">
       {/* ================= Start Learning Section ================= */}
-      <div className="max-w-[1090px] mx-auto px-6 py-20 flex flex-col lg:flex-row items-center justify-between gap-10">
+      <div className="max-w-[1070px] mx-auto px-6 py-20 flex flex-col lg:flex-row items-center justify-between gap-10">
         {/* Left Content */}
         <div className="flex-1 text-center lg:text-left">
           <h2 className="text-3xl font-semibold mb-6">
@@ -58,7 +59,7 @@ export default function BottomSection() {
         {/* Footer Grid */}
         <div
           className="
-            max-w-[1090px] mx-auto px-6
+            max-w-[1070px] mx-auto px-6
             grid
             grid-cols-1
             sm:grid-cols-2
@@ -70,16 +71,23 @@ export default function BottomSection() {
             justify-items-center
           "
         >
-          {/* Logo & Description */}
-          <div className="space-y-4 max-w-xs">
-            <h1 className="text-2xl font-bold text-white">E-tutor</h1>
+          {/* Logo & Description with Left Image */}
+          <div className="flex flex-col lg:items-start items-center gap-4 max-w-xs">
+            <div className="flex items-center gap-3">
+              <img
+                src={GraduationCap}
+                alt="E-tutor Logo"
+                className="h-10 w-10 object-contain"
+              />
+              <h1 className="text-2xl font-bold text-white">E-tutor</h1>
+            </div>
 
             <p className="text-gray-400 text-sm">
               Aliquam rhoncus ligula est, non pulvinar elit convallis nec.
               Donec mattis odio at.
             </p>
 
-            <div className="flex gap-2 justify-center lg:justify-start">
+            <div className="flex gap-2">
               <a className="p-2 bg-gray-700 rounded hover:bg-orange-500 transition">
                 <FaFacebookF />
               </a>
@@ -100,9 +108,7 @@ export default function BottomSection() {
 
           {/* Top Category */}
           <div>
-            <h3 className="text-white font-semibold mb-4">
-              TOP 4 CATEGORY
-            </h3>
+            <h3 className="text-white font-semibold mb-4">TOP 4 CATEGORY</h3>
             <ul className="space-y-2 text-gray-400">
               <li><a className="hover:text-white">Development</a></li>
               <li><a className="hover:text-white">Finance & Accounting</a></li>
@@ -113,9 +119,7 @@ export default function BottomSection() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">
-              QUICK LINKS
-            </h3>
+            <h3 className="text-white font-semibold mb-4">QUICK LINKS</h3>
             <ul className="space-y-2 text-gray-400">
               <li><a className="hover:text-white">About</a></li>
               <li>
@@ -130,9 +134,7 @@ export default function BottomSection() {
 
           {/* Support */}
           <div>
-            <h3 className="text-white font-semibold mb-4">
-              SUPPORT
-            </h3>
+            <h3 className="text-white font-semibold mb-4">SUPPORT</h3>
             <ul className="space-y-2 text-gray-400">
               <li><a className="hover:text-white">Help Center</a></li>
               <li><a className="hover:text-white">FAQs</a></li>
@@ -147,10 +149,10 @@ export default function BottomSection() {
               DOWNLOAD OUR APP
             </h3>
             <a>
-              <img src={appleStore} alt="App Store" className="h-12" />
+              <img src={AppIcon} alt="App Store" className="h-12" />
             </a>
             <a>
-              <img src={playStore} alt="Play Store" className="h-12" />
+              <img src={PlayIcon} alt="Play Store" className="h-12" />
             </a>
           </div>
         </div>

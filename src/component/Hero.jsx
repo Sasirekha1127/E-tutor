@@ -2,15 +2,14 @@ import heroImg from "../assets/homepage/image.png";
 
 export default function Hero() {
   return (
-    <section className="bg-[#F0F2F5]">
-      <div className="max-w-7xl mx-auto px-4 py-10 lg:py-6">
+    <section className="bg-[#F0F2F5] ">
+<div className="max-w-7xl mx-auto px-4 py-6 lg:py-1">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
 
           {/* LEFT CONTENT */}
           <div className="
-            max-w-lg
             mx-auto text-center
-            lg:mx-0 lg:ml-32 lg:text-left
+            lg:mx-0 lg:ml-32 lg:text-left 
           ">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-gray-900">
               Learn with expert <br /> anytime anywhere
@@ -28,14 +27,20 @@ export default function Hero() {
 
           {/* RIGHT IMAGE */}
           <div className="relative">
-            <img
-              src={heroImg}
-              alt="Hero"
-              className="
-                w-full object-contain
-                mt-6 lg:-mt-7 mx-4
-              " 
-            />
+          <img
+  src={heroImg}
+  alt="Hero"
+  className="
+    w-full
+    h-[220px]        /* mobile */
+    md:h-[320px]     /* tablet */
+    lg:h-[420px]     /* desktop */
+    
+    mt-6 lg:-mt-2 ml-0 lg:ml-3
+  "
+/>
+
+
           </div>
         </div>
       </div>

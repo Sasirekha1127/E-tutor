@@ -1,78 +1,79 @@
-import { courses } from "../data/coursedata";
-import CourseCard from "../component/CourseCard";
-import { FiFilter, FiSearch } from "react-icons/fi";
+const categoryColors = {
+  "design": "bg-[#FFEEE8] text-[#993D20]", 
+  "development": "bg-[#EBEBFF] text-[#342F98]",
+  "marketing": "bg-[#EBEBFF] text-[#342F98]",
+  "music": "bg-[#FFEEE8] text-[#993D20]",
+  "business": "bg-green-100 text-green-600",
+  "it & software":"bg-[#FFEEE8] text-[#993D20]",
+  "health & fitness": "bg-teal-100 text-teal-600",
+  "lifestyle": "bg-[#FFEEE8] text-[#993D20]",
+  "personal development": "bg-indigo-100 text-indigo-600",
+  "productivity": "bg-gray-100 text-gray-600"
+};
 
-export default function CourseList() {
+export default function CourseCard({ course }) {
+  if (!course) return null;
+
+  // Normalize category for safe lookup
+  const categoryKey = course.category?.trim().toLowerCase();
+  const categoryClass = categoryColors[categoryKey] || "bg-gray-100 text-gray-600";
+
   return (
-    <section className="py-20 bg-[#F5F7FA]">
-      <div className="max-w-[1090px] mx-auto px-6">
+    <div className="bg-white overflow-hidden shadow-sm hover:shadow-md transition w-full max-w-[320px]">
 
-        {/* ================= TOP FILTER BAR ================= */}
-        <div className="bg-white p-4 rounded-md shadow-sm mb-8">
+      {/* IMAGE */}
+      <img
+        src={course.image || "/placeholder.png"}
+        alt={course.title || "Course"}
+        className="w-full h-[160px] object-cover"
+      />
 
-          {/* Top row */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      {/* CONTENT */}
+      <div className="p-4 flex flex-col gap-2">
 
-            {/* Left side */}
-            <div className="flex flex-wrap items-center gap-4">
-
-              {/* Filter button */}
-              <button className="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded hover:bg-gray-100">
-                <FiFilter />
-                <span className="text-sm font-medium">Filter</span>
-                <span className="ml-1 bg-orange-100 text-orange-500 text-xs px-2 rounded">
-                  3
-                </span>
-              </button>
-
-              {/* Search input */}
-              <div className="relative">
-                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="UI/UX Design"
-                  className="pl-10 pr-4 py-2 border border-gray-200 rounded w-[260px] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Right side */}
-            <div className="flex items-center gap-4 text-sm text-gray-500">
-              <span>Sort by:</span>
-              <select className="border border-gray-200 px-3 py-2 rounded focus:outline-none">
-                <option>Trending</option>
-                <option>Popular</option>
-                <option>Newest</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Suggestions + result count */}
-          <div className="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-sm">
-
-            <p className="text-gray-500">
-              Suggestion:
-              <span className="text-orange-500 ml-2">user interface</span>,
-              <span className="text-orange-500 ml-2">user experience</span>,
-              <span className="text-orange-500 ml-2">web design</span>,
-              <span className="text-orange-500 ml-2">interface app</span>
-            </p>
-
-            <p className="text-gray-500">
-              {courses.length.toLocaleString()} results found for
-              <span className="font-medium"> “ui/ux design”</span>
-            </p>
-          </div>
+        {/* CATEGORY + PRICE */}
+        <div className="flex items-center justify-between">
+          <span
+            className={`text-[10px] font-semibold px-2  py-1 rounded inline-block ${categoryClass}`}
+          >
+            {course.category}
+          </span>
+          <span className="text-orange-500 font-semibold">
+            ${course.price}
+          </span>
         </div>
 
-        {/* ================= COURSE GRID ================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
-          {courses.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
+        {/* TITLE */}
+        <h3
+          className="
+            text-[13px]
+            leading-[1.4]
+            overflow-hidden
+            border-b
+            pb-4
+          "
+          style={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            maxHeight: "40.4px", // 🔥 VERY IMPORTANT
+          }}
+        >
+          {course.title}
+        </h3>
+
+        {/* RATING + STUDENTS */}
+        <div className="flex items-center justify-between text-sm text-gray-500 pt-2">
+          <div className="flex items-center gap-1">
+            ⭐ <span>{course.rating || "5.0"}</span>
+          </div>
+          <span className="text-gray-900">
+            {course.studentsNumber || "265.7K"}{" "}
+            <span className="text-gray-400">students</span>
+          </span>
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }
