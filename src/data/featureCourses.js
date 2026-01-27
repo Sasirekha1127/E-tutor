@@ -1,14 +1,21 @@
+// src/data/featureCourses.js
+import course4 from "../assets/courses/course4.png";
+import course5 from "../assets/courses/course5.png";
+import course7 from "../assets/courses/course7.png";
+import course9 from "../assets/courses/course9.png";
+import instructorPhoto from "../assets/homepage/photo.png";
+
 export const featureCourses = [
   {
     id: 1,
     title: "Investing In Stocks The Complete Course!",
     category: "HEALTH & FITNESS",
     categoryColor: "bg-green-100 text-green-600",
-    image: "/src/assets/courses/course4.png",
+    image: course4,
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-    instructorLogo: "/src/assets/homepage/photo.png",
+    instructorLogo: instructorPhoto,
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",
@@ -20,11 +27,11 @@ export const featureCourses = [
     title: "Google Analytics Certification – Learn How To Pass",
     category: "PERSONAL DEVELOPMENT",
     categoryColor: "bg-orange-100 text-orange-600",
-    image: "/src/assets/courses/course5.png",
+    image: course5,
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-    instructorLogo: "/src/assets/homepage/photo.png", 
+    instructorLogo: instructorPhoto, 
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",
@@ -36,11 +43,11 @@ export const featureCourses = [
     title: "Adobe XD for Web Design: Essential Principles",
     category: "PRODUCTIVITY",
     categoryColor: "bg-blue-100 text-blue-600",
-    image: "/src/assets/courses/course9.png",
+    image: course9,
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-    instructorLogo: "/src/assets/homepage/photo.png", 
+    instructorLogo: instructorPhoto, 
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",
@@ -52,11 +59,11 @@ export const featureCourses = [
     title: "The Python Mega Course: Build 10 Real World Applications",
     category: "MUSIC",
     categoryColor: "bg-purple-100 text-purple-600",
-    image: "/src/assets/courses/course7.png",
+    image: course7,
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-    instructorLogo: "/src/assets/homepage/photo.png", 
+    instructorLogo: instructorPhoto, 
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",

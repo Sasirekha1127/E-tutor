@@ -3,10 +3,10 @@ import CourseCard from "./CourseCard";
 import { Link } from "react-router-dom";
 
 export default function RecentlyAdded() {
-  const displayedCourses = courses.slice(-4); // last 4 courses
+  const displayedCourses = courses.slice(-4); 
 
   return (
-    <section className="py-16 sm:py-40">
+    <section className="py-16 sm:py-0">
       <div className="max-w-[1090px] mx-auto px-4 sm:px-6 lg:px-12">
         <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-12">
           Recently Added Courses
