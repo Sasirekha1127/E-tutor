@@ -184,13 +184,13 @@ const SignIn = () => {
                                             email: "",
                                             password: "",
                                         });
-                                        navigate("/"); 
+                                        navigate("/checkout"); // ✅ DIRECT CHECKOUT
                                     }}
-
                                     className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md"
                                 >
                                     OK
                                 </button>
+
 
                             </div>
                         </div>
