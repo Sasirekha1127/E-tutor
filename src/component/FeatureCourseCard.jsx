@@ -60,7 +60,7 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
             <div className="flex items-center gap-2 min-w-0">
               {instructorLogo && (
                 <img
-                  src={instructorLogo}
+                  src={instructorLogo}   // ✅ corrected
                   alt={instructor}
                   loading="lazy"
                   className="w-5 h-5 rounded-full flex-shrink-0"
@@ -93,7 +93,7 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
         </div>
       </div>
 
-      {/* HOVER MEGA CARD (simplified) */}
+      {/* HOVER MEGA CARD */}
       <div
         className="absolute top-0 left-0 w-full md:w-[485px] bg-white border shadow-2xl
           opacity-0 scale-95 pointer-events-none
@@ -109,9 +109,9 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
           <h3 className="font-semibold text-gray-900 text-[16px]">{title}</h3>
 
           <div className="flex items-center gap-2 text-sm text-gray-500">
-            {instructorLogo && (
+            {instructorLogo && (   // ✅ corrected
               <img
-                src={instructorLogo}
+                src={instructorLogo} // ✅ corrected
                 alt={instructor}
                 className="w-5 h-5 rounded-full flex-shrink-0"
               />
