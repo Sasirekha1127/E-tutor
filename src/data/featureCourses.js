@@ -74,4 +74,4 @@ export const featureCourses = [
     level: "Beginner",
     duration: "6 hour",
   },
-];
+]
