@@ -95,7 +95,7 @@ export default function BrowseAll() {
             <div className="flex gap-4 items-center flex-wrap">
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className={`flex items-center gap-2 px-5 py-2 text-sm rounded-md border
+                className={`flex items-center gap-2 px-5 py-2 text-sm border
                   ${showFilters ? "bg-orange-500 text-white border-orange-500" : "bg-white"}`}
               >
                 <img src={Faders} className="w-4 h-4" />
@@ -108,7 +108,7 @@ export default function BrowseAll() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search courses..."
-                  className="border px-10 py-2 rounded-md w-full text-sm"
+                  className="border px-10 py-2  w-full text-sm"
                 />
               </div>
             </div>
@@ -151,7 +151,7 @@ export default function BrowseAll() {
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                     disabled={currentPage === 1}
-                    className="px-3 py-1 border rounded disabled:opacity-40"
+                    className="px-3 py-1 border disabled:opacity-40"
                   >
                     Prev
                   </button>

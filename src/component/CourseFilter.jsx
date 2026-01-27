@@ -50,8 +50,8 @@ export default function CourseFilter({ filters, setFilters }) {
             return (
               <label
                 key={option}
-                className={`flex justify-between items-center p-2 rounded cursor-pointer ${
-                  checked ? "bg-orange-100 text-orange-600" : "text-gray-800"
+                className={`flex justify-between items-center p-2 cursor-pointer ${
+                  checked ? " text-orange-600" : "text-gray-800"
                 }`}
               >
                 <div className="flex items-center gap-2">

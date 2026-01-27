@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 
 export default function Recentlyadded() {
   return (
-    <section className="relative py-16 sm:py-40 mt-[-17rem]">
-      <div className="max-w-[1090px] mx-auto my-5 px-4 sm:px-6 lg:px-12">
+<section className="relative py-12 sm:py-24 lg:py-32 mt-0 sm:-mt-40">
+<div className="max-w-[1090px] mx-auto px-4 sm:px-6 lg:px-12">
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-12">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-12 ">
           Recently Added Courses
         </h2>
 
