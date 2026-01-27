@@ -1,11 +1,12 @@
 // featureCourses.js
 
-// ✅ Import course images
+// IMPORT IMAGES
 import course4 from "../assets/courses/course4.png";
 import course5 from "../assets/courses/course5.png";
 import course7 from "../assets/courses/course7.png";
 import course9 from "../assets/courses/course9.png";
-import instructorPhoto from "../assets/courses/Photo.png";
+
+import instructorPhoto from "../assets/homepage/photo.png";
 
 export const featureCourses = [
   {
@@ -49,7 +50,7 @@ export const featureCourses = [
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-   instructorLogo: instructorPhoto,
+    instructorLogo: instructorPhoto,
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",
@@ -65,11 +66,11 @@ export const featureCourses = [
     price: "$14.00",
     oldPrice: "$26.00",
     instructor: "Kevin Gilbert",
-   instructorLogo: instructorPhoto,
+    instructorLogo: instructorPhoto,
     rating: 5.0,
     reviews: "357,914",
     students: "265.7K",
     level: "Beginner",
     duration: "6 hour",
   },
-]
+];
