@@ -92,7 +92,7 @@ export default function BrowseAll() {
         <div className="max-w-[1000px] mx-auto">
           {/* TOP BAR */}
           <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-4 items-center flex-wrap">
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className={`flex items-center gap-2 px-5 py-2 text-sm rounded-md border
@@ -102,7 +102,7 @@ export default function BrowseAll() {
                 Filter
               </button>
 
-              <div className="relative w-64">
+              <div className="relative w-full sm:w-64">
                 <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   value={search}
@@ -114,10 +114,11 @@ export default function BrowseAll() {
             </div>
           </div>
 
-          <div className="flex gap-6">
+          {/* FILTERS + COURSES */}
+          <div className="flex flex-col lg:flex-row gap-6">
             {/* SIDEBAR */}
             {showFilters && (
-              <aside className="w-[260px] shrink-0">
+              <aside className="w-full lg:w-[260px] shrink-0">
                 <CourseFilter
                   filters={filters}
                   setFilters={setFilters}
@@ -128,20 +129,10 @@ export default function BrowseAll() {
 
             {/* COURSES GRID */}
             <div className="flex-1">
-              {/* INFO TEXT */}
-              {filteredCourses.length > 0 && (
-                <p className="text-sm text-gray-500 mb-4 text-center">
-                  Showing{" "}
-                  <span className="font-medium">
-                    {start + 1}–{Math.min(start + itemsPerPage, filteredCourses.length)}
-                  </span>{" "}
-                  of <span className="font-medium">{filteredCourses.length}</span> courses
-                </p>
-              )}
-
-              {/* GRID */}
               <div
-                className={`grid gap-6 ${showFilters ? "grid-cols-3" : "grid-cols-4"}`}
+                className={`grid gap-6 grid-cols-1
+                  sm:grid-cols-2
+                  ${showFilters ? "md:grid-cols-3 lg:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-4"}`}
               >
                 {filteredCourses.length === 0 ? (
                   <p className="col-span-full text-center text-gray-500">
@@ -156,7 +147,7 @@ export default function BrowseAll() {
 
               {/* PAGINATION */}
               {totalPages > 1 && (
-                <div className="flex justify-center items-center gap-2 mt-6">
+                <div className="flex justify-center items-center gap-2 mt-6 flex-wrap">
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                     disabled={currentPage === 1}

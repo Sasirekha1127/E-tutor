@@ -2,7 +2,6 @@ import { courses } from "../data/coursedata.js";
 import CourseCard from "../component/CourseCard";
 import { Link } from "react-router-dom";
 
-
 export default function Recentlyadded() {
   return (
     <section className="relative py-16 sm:py-40 mt-[-17rem]">
@@ -15,8 +14,12 @@ export default function Recentlyadded() {
 
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-items-center">
-          {courses.slice(0, 4).map((course) => (
-            <CourseCard key={course.id} course={course} />
+          {courses.slice(0, 4).map((course, idx, arr) => (
+            <CourseCard
+              key={course.id}
+              course={course}
+              isLast={idx === arr.length - 1} // pass true for last card only
+            />
           ))}
         </div>
 

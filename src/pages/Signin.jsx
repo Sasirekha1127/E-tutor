@@ -1,10 +1,16 @@
 import React, { useState } from "react";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import signinImg from "../assets/loginpage/signin.png";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
 
 const SignIn = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [successPopup, setSuccessPopup] = useState(false);
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
 
 
     const [formData, setFormData] = useState({
@@ -62,13 +68,13 @@ const SignIn = () => {
         e.preventDefault();
 
         if (validate()) {
+            login(); // ✅ auth state true
             setSuccessPopup(true);
             setErrors({});
             console.log("Login Success", formData);
         }
+
     };
-
-
 
 
     return (
@@ -99,8 +105,8 @@ const SignIn = () => {
                             onChange={handleChange}
                             placeholder="Username or email address..."
                             className={`w-full border rounded-md px-4 py-2 focus:outline-none focus:ring-2${errors.email
-                                    ? "border-red-500 focus:ring-red-400"
-                                    : "border-gray-300 focus:ring-orange-400"
+                                ? "border-red-500 focus:ring-red-400"
+                                : "border-gray-300 focus:ring-orange-400"
                                 }`}
                         />
                         {errors.email && (
@@ -124,8 +130,8 @@ const SignIn = () => {
                                 onChange={handleChange}
                                 placeholder="Password"
                                 className={`w-full border rounded-md px-4 py-2 pr-10 focus:outline-none focus:ring-2${errors.password
-                                        ? "border-red-500 focus:ring-red-400"
-                                        : "border-gray-300 focus:ring-orange-400"
+                                    ? "border-red-500 focus:ring-red-400"
+                                    : "border-gray-300 focus:ring-orange-400"
                                     }`}
                             />
                             <button
@@ -173,12 +179,14 @@ const SignIn = () => {
 
                                 <button
                                     onClick={() => {
-                                        setSuccessPopup(false);           // popup close
-                                        setFormData({                    // form empty
+                                        setSuccessPopup(false);
+                                        setFormData({
                                             email: "",
                                             password: "",
                                         });
+                                        navigate("/"); 
                                     }}
+
                                     className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md"
                                 >
                                     OK

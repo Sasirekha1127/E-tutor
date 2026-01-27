@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {},
   },
-  plugins: [
-    require('@tailwindcss/line-clamp'), 
-  ],
+  // tailwind.config.js
+plugins: [require("@tailwindcss/line-clamp")],
+
 };

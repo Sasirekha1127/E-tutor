@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import signupImg from "../assets/loginpage/accountimg.png";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
+
 
 const SignUp = () => {
+    const navigate = useNavigate(); // For redirecting
+    const { login } = useAuth();
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -12,10 +17,10 @@ const SignUp = () => {
         confirmPassword: "",
         terms: false,
     });
-
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showPopup, setShowPopup] = useState(false); // Popup state
 
     const passwordRegex =
         /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{6,}$/;
@@ -71,6 +76,7 @@ const SignUp = () => {
         setErrors(newErrors);
     };
 
+
     const validate = () => {
         let newErrors = {};
 
@@ -95,17 +101,29 @@ const SignUp = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
         if (validate()) {
-            console.log("Form submitted ✅", formData);
-            alert("Account created successfully");
-            setFormData({ ...formData, password: "", confirmPassword: "" });
+            setShowPopup(true);
+
+            login(); // ✅ auth state true
+
+            // optional: signup data clear
+            localStorage.removeItem("signupForm");
+
+            setTimeout(() => {
+                setShowPopup(false);
+                navigate("/signin"); // ✅ Sign In page
+            }, 2000);
+
         }
     };
+
+
 
     const errorClass = (field) => (errors[field] ? "border-red-500" : "border-gray-200");
 
     return (
-        <div className="min-h-screen flex flex-col lg:flex-row bg-white">
+        <div className="min-h-screen flex flex-col lg:flex-row bg-white relative">
             {/* LEFT IMAGE */}
             <div className="flex w-full lg:w-1/2 bg-[#EEF0FF] items-center justify-center p-6">
                 <img
@@ -115,14 +133,12 @@ const SignUp = () => {
                 />
             </div>
 
-
             {/* RIGHT FORM */}
             <div className="w-full lg:w-1/2 flex justify-center items-center p-6 lg:p-20">
-                <form className="w-full max-w-md lg:max-w-lg">
+                <form className="w-full max-w-md lg:max-w-lg" onSubmit={handleSubmit}>
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-10 text-center">
                         Create your account
                     </h1>
-
 
                     {/* Full Name */}
                     <label className="text-sm font-medium mb-2 block">Full Name</label>
@@ -146,9 +162,7 @@ const SignUp = () => {
                             placeholder="Last name"
                         />
                     </div>
-                    <p className="text-red-500 text-xs mb-4">
-                        {errors.firstName || errors.lastName}
-                    </p>
+                    <p className="text-red-500 text-xs mb-4">{errors.firstName || errors.lastName}</p>
 
                     {/* Username */}
                     <label className="text-sm font-medium mb-2 block">Username</label>
@@ -244,6 +258,13 @@ const SignUp = () => {
                     </button>
                 </form>
             </div>
+
+            {/* Popup */}
+            {showPopup && (
+                <div className="absolute top-10 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-md shadow-lg animate-fadeIn">
+                    Account created successfully ✅
+                </div>
+            )}
         </div>
     );
 };
