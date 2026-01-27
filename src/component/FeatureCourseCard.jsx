@@ -4,7 +4,7 @@ import { Star, User, BarChart2, Clock } from "lucide-react";
 const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
   // Default values for missing props
   const {
-    image = "",
+    image = "",                // course image
     title = "Untitled Course",
     category = "General",
     categoryColor = "bg-gray-100 text-gray-700",
@@ -12,7 +12,7 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
     oldPrice = "",
     discount = "",
     instructor = "Unknown",
-    instructorLogo = "",
+    instructorLogo = "",       // instructor image
     rating = 0,
     reviews = 0,
     students = 0,
@@ -25,22 +25,16 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
     <div className="relative group w-full max-w-[530px]">
 
       {/* MAIN CARD */}
-      <div
-        className="
-          bg-white border border-gray-200
-          flex flex-col md:flex-row
-          md:h-[150px]
-          shadow-sm hover:shadow-md
-          transition-all duration-300
-          overflow-hidden
-        "
-      >
-        <img
-          src={image}
-          alt={title}
-          loading="lazy"
-          className="w-full h-[180px] md:w-[140px] md:h-full object-cover flex-shrink-0"
-        />
+      <div className="bg-white border border-gray-200 flex flex-col md:flex-row md:h-[150px] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+        {/* COURSE IMAGE */}
+        {image && (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="w-full h-[180px] md:w-[140px] md:h-full object-cover flex-shrink-0"
+          />
+        )}
 
         <div className="flex flex-col font-bold p-3 flex-1 min-w-0">
           <div className="flex items-center justify-between mb-1">
@@ -100,23 +94,27 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
 
       {/* HOVER MEGA CARD */}
       <div
-        className="
-          absolute top-0 left-0 w-full md:w-5040px] bg-white border shadow-2xl
+        className="absolute top-0 left-0 w-full md:w-[530px] bg-white border shadow-2xl
           opacity-0 scale-95 pointer-events-none
           transition-all duration-300
           group-hover:opacity-100
           group-hover:scale-100
           group-hover:pointer-events-auto
-          z-20
-        "
+          z-20"
       >
         <div className="p-5 space-y-3">
-          <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">{category}</span>
+          <span className={`text-xs px-2 py-1 rounded ${categoryColor}`}>{category}</span>
 
           <h3 className="font-semibold text-gray-900 text-[16px]">{title}</h3>
 
           <div className="flex items-center gap-2 text-sm text-gray-500">
-            {instructorLogo && <img src={instructorLogo} className="w-5 h-5 rounded-full" />}
+            {instructorLogo && (
+              <img
+                src={instructorLogo}
+                alt={instructor}
+                className="w-5 h-5 rounded-full flex-shrink-0"
+              />
+            )}
             <span>{instructor}</span>
             ⭐ {rating} ({reviews})
           </div>
@@ -146,11 +144,13 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
           </div>
 
           {/* WHAT YOU'LL LEARN */}
-          <ul className="text-sm text-gray-600 space-y-1">
-            {learnPoints.map((point, i) => (
-              <li key={i}>✅ {point}</li>
-            ))}
-          </ul>
+          {learnPoints.length > 0 && (
+            <ul className="text-sm text-gray-600 space-y-1">
+              {learnPoints.map((point, i) => (
+                <li key={i}>✅ {point}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="flex gap-3 mt-3">
             <button className="flex-1 bg-orange-500 text-white py-2 rounded-lg">Add To Cart</button>

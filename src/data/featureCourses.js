@@ -1,9 +1,13 @@
+// featureCourses.js
+
+// ✅ Import course images
 import course4 from "../assets/courses/course4.png";
 import course5 from "../assets/courses/course5.png";
 import course7 from "../assets/courses/course7.png";
 import course9 from "../assets/courses/course9.png";
 
-
+// ✅ Import instructor photo
+import instructorPhoto from "../assets/homepage/photo.png";
 
 export const featureCourses = [
   {
