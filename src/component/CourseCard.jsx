@@ -7,7 +7,7 @@ import { useCart } from "../context/CartContext";
 
 export default function CourseCard({ course }) {
   if (!course) return null;
-    console.log("Course ID:", course.id);
+  console.log("Course ID:", course.id);
 
 
   const cardRef = useRef(null);
