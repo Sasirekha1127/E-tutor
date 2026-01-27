@@ -1,11 +1,10 @@
-// featureCourses.js
+// src/data/featureCourses.js
 
 // IMPORT IMAGES
 import course4 from "../assets/courses/course4.png";
 import course5 from "../assets/courses/course5.png";
 import course7 from "../assets/courses/course7.png";
 import course9 from "../assets/courses/course9.png";
-
 import instructorPhoto from "../assets/homepage/photo.png";
 
 export const featureCourses = [
@@ -24,6 +23,7 @@ export const featureCourses = [
     students: "265.7K",
     level: "Beginner",
     duration: "6 hour",
+    learnPoints: ["Stock basics", "Investing strategy", "Risk management"],
   },
   {
     id: 2,
@@ -40,6 +40,7 @@ export const featureCourses = [
     students: "265.7K",
     level: "Beginner",
     duration: "6 hour",
+    learnPoints: ["GA setup", "Reports analysis", "Conversion tracking"],
   },
   {
     id: 3,
@@ -56,6 +57,7 @@ export const featureCourses = [
     students: "265.7K",
     level: "Beginner",
     duration: "6 hour",
+    learnPoints: ["UI Design", "Prototyping", "Workflow"],
   },
   {
     id: 4,
@@ -72,5 +74,6 @@ export const featureCourses = [
     students: "265.7K",
     level: "Beginner",
     duration: "6 hour",
+    learnPoints: ["Python basics", "Web apps", "Automation"],
   },
 ];
