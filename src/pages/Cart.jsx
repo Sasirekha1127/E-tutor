@@ -1,12 +1,12 @@
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"; // ✅ IMPORTANT
+import { useAuth } from "../context/AuthContext"; //  IMPORTANT
 
 export default function Cart() {
   const { cartItems, removeFromCart } = useCart();
   const { addToWishlist } = useWishlist();
-  const { isLoggedIn } = useAuth(); // ✅ LOGIN STATUS
+  const { isLoggedIn } = useAuth(); //  LOGIN STATUS
   const navigate = useNavigate();
 
   const pricePerItemUSD = 57;
@@ -21,9 +21,9 @@ export default function Cart() {
     if (!subtotalUSD) return;
 
     if (isLoggedIn) {
-      navigate("/checkout"); // ✅ logged in
+      navigate("/checkout"); 
     } else {
-      navigate("/signup"); // ❌ not logged in → create account
+      navigate("/signup"); 
     }
   };
 

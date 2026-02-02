@@ -1,87 +1,60 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { calculateCartTotals } from "../utils/cartTotals";
 
 export default function Checkout() {
-  const { cartItems, clearCart } = useCart(); // clearCart to empty cart after payment
+  const { cartItems, clearCart } = useCart(); 
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Check if a single course was passed via state (Buy Now)
+  const buyNowCourse = location.state?.course;
 
-  const [paymentMethod, setPaymentMethod] = useState(null);
+  // If Buy Now, we treat it as a single-item "cart"
+  const itemsToPay = buyNowCourse ? [buyNowCourse] : cartItems;
 
-  // Redirect to cart if cart is empty
+  // Redirect to cart if no cart and no Buy Now course
   useEffect(() => {
-    if (cartItems.length === 0) {
+    if (!buyNowCourse && cartItems.length === 0) {
       navigate("/cart");
     }
-  }, [cartItems, navigate]);
+  }, [cartItems, buyNowCourse, navigate]);
 
-  const { subtotalUSD, discountUSD, taxUSD, totalUSD } = calculateCartTotals(cartItems);
+  const { subtotalUSD, discountUSD, taxUSD, totalUSD } = calculateCartTotals(itemsToPay);
 
-  // ✅ Handle payment
   const handlePayment = () => {
-    if (!paymentMethod) return;
+    // Stripe Payment Link (frontend-only)
+    const stripeLink = "https://buy.stripe.com/test_7sY3cw03p9pu2yS3Eq87K00";
 
-    // Show success message
-    alert(`Payment Successful via ${paymentMethod.toUpperCase()}`);
+    // Redirect to Stripe checkout
+    window.location.href = stripeLink;
 
-    // Clear cart after payment
-    clearCart();
-
-    // Redirect to home page
-    navigate("/");
+    // Clear cart for normal cart flow
+    if (!buyNowCourse) {
+      clearCart();
+    }
   };
 
   return (
     <section className="bg-[#F5F7FA] py-12">
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
         <h1 className="text-2xl font-semibold mb-8">Checkout</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* LEFT – PAYMENT METHOD */}
+          {/* LEFT – PAYMENT INFO */}
           <div className="lg:col-span-2 bg-white border rounded-lg p-6">
-            <h2 className="text-lg font-semibold mb-4">Payment Method</h2>
-
-            {/* Saved Card */}
-            <label className="border rounded p-4 flex items-center justify-between mb-3 cursor-pointer">
-              <span>💳 Visa •••• 4855</span>
-              <input
-                type="radio"
-                name="payment"
-                value="card"
-                checked={paymentMethod === "card"}
-                onChange={() => setPaymentMethod("card")}
-              />
-            </label>
-
-            {/* PayPal */}
-            <label className="border rounded p-4 flex items-center justify-between mb-3 cursor-pointer">
-              <span>🅿️ PayPal</span>
-              <input
-                type="radio"
-                name="payment"
-                value="paypal"
-                checked={paymentMethod === "paypal"}
-                onChange={() => setPaymentMethod("paypal")}
-              />
-            </label>
-
-            {/* New Card – Disabled */}
-            <div className="border rounded p-4 opacity-50 pointer-events-none">
-              <p className="font-medium mb-3">New Payment Card</p>
-              <input type="text" placeholder="Name on card" className="w-full border p-2 mb-3 rounded bg-gray-100"/>
-              <input type="text" placeholder="Card Number" className="w-full border p-2 mb-3 rounded bg-gray-100"/>
-              <div className="flex gap-4">
-                <input type="text" placeholder="MM / YY" className="w-1/2 border p-2 rounded bg-gray-100"/>
-                <input type="text" placeholder="CVC" className="w-1/2 border p-2 rounded bg-gray-100"/>
-              </div>
-            </div>
+            <h2 className="text-lg font-semibold mb-4">Payment</h2>
+            <p>
+              You will be redirected to Stripe's secure payment page to complete your purchase.
+            </p>
           </div>
 
           {/* RIGHT – ORDER SUMMARY */}
           <div className="bg-white border rounded-lg p-6">
-            <h3 className="font-semibold mb-4">Order Summary ({cartItems.length} courses)</h3>
+            <h3 className="font-semibold mb-4">
+              Order Summary ({itemsToPay.length} course{itemsToPay.length > 1 ? "s" : ""})
+            </h3>
 
             <div className="space-y-3 text-sm text-gray-600">
               <div className="flex justify-between">
@@ -108,18 +81,12 @@ export default function Checkout() {
             </div>
 
             <button
-              disabled={!paymentMethod}
               onClick={handlePayment}
-              className={`w-full mt-6 py-3 rounded font-medium text-white
-                ${paymentMethod
-                  ? "bg-orange-500 hover:bg-orange-600"
-                  : "bg-gray-400 cursor-not-allowed"
-                }`}
+              className="w-full mt-6 py-3 rounded font-medium text-white bg-orange-500 hover:bg-orange-600"
             >
               Complete Payment
             </button>
           </div>
-
         </div>
       </div>
     </section>

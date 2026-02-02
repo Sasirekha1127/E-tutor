@@ -55,12 +55,12 @@ export default function Wishlist() {
 
                 {/* Actions */}
                 <div className="flex gap-2 mt-2">
-                  <button
+                  {/* <button
                     onClick={() => navigate("/checkout")}
                     className="flex-1 py-2 bg-gray-100 text-sm rounded"
                   >
                     Buy Now
-                  </button>
+                  </button> */}
 
                   <button
                     onClick={() => {
@@ -104,12 +104,12 @@ export default function Wishlist() {
               </div>
 
               <div className="hidden lg:flex lg:col-span-3 gap-2 justify-end">
-                <button
+                {/* <button
                   onClick={() => navigate("/checkout")}
                   className="px-4 py-2 bg-gray-100 text-sm rounded"
                 >
                   Buy Now
-                </button>
+                </button> */}
 
                 <button
                   onClick={() => {

@@ -29,6 +29,20 @@ export default function CourseDetails() {
 
   const course = courses.find((c) => String(c.id) === String(id));
 
+ const handleBuyNow = () => {
+  const isLoggedIn = localStorage.getItem("token");
+
+  if (isLoggedIn) {
+    // pass course data to checkout
+    navigate("/checkout", { state: { course } });
+  } else {
+    // send user to login with course info
+    navigate("/signup", { state: { from: "/checkout", course } });
+  }
+};
+
+
+
   if (!course) {
     return (
       <div className="h-[60vh] flex items-center justify-center text-gray-500">
@@ -58,7 +72,7 @@ export default function CourseDetails() {
     overviewByCategory[course.category] || overviewByCategory.Default;
 
   const reviews = [
-    { name: "Arun Kumar", rating: 5, comment: "Excellent course!" },
+    { name: "Kumar", rating: 5, comment: "Excellent course!" },
     { name: "Priya S", rating: 4, comment: "Very beginner friendly." },
     { name: "Rahul M", rating: 5, comment: "Highly recommended." },
   ];
@@ -86,11 +100,10 @@ export default function CourseDetails() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`pb-2 font-medium ${
-                  activeTab === tab
+                className={`pb-2 font-medium ${activeTab === tab
                     ? "border-b-2 border-orange-500 text-gray-900"
                     : "text-gray-500"
-                }`}
+                  }`}
               >
                 {tab}
               </button>
@@ -178,7 +191,11 @@ export default function CourseDetails() {
               Add to Cart
             </button>
 
-            <button className="w-full bg-orange-50 text-orange-500 py-3 mt-3 border">
+            <button
+            type="button"
+              onClick={handleBuyNow}
+              className="w-full bg-orange-50 text-orange-500 py-3 mt-3 border"
+            >
               Buy Now
             </button>
 
@@ -188,11 +205,10 @@ export default function CourseDetails() {
                 className="flex-1 border border-orange-500 py-2 flex justify-center gap-2"
               >
                 <FiHeart
-                  className={`text-lg ${
-                    isWishlisted
+                  className={`text-lg ${isWishlisted
                       ? "text-red-500 fill-red-500"
                       : "text-gray-400"
-                  }`}
+                    }`}
                 />
                 Wishlist
               </button>

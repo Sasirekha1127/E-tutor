@@ -25,7 +25,7 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
 
       {/* MAIN CARD */}
       <div className="bg-white border border-gray-200 flex flex-col md:flex-row md:h-[150px] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden ">
-        
+
         {/* COURSE IMAGE */}
         {image && (
           <img
@@ -38,7 +38,7 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
 
         {/* CARD CONTENT */}
         <div className="flex flex-col font-bold p-3 flex-1 min-w-0">
-          
+
           {/* CATEGORY + PRICE */}
           <div className="flex items-center justify-between mb-1">
             <span className={`text-[10px] px-2 py-[2px] ${categoryColor}`}>
@@ -152,8 +152,16 @@ const FeatureCourseCard = memo(function FeatureCourseCard({ course = {} }) {
           )}
 
           <div className="flex gap-3 mt-3 flex-wrap">
-            <button className="flex-1 bg-orange-500 text-white py-2">Add To Cart</button>
-            <button className="flex-1 bg-orange-50 text-orange-500 py-2">Course Detail</button>
+            <button
+              onClick={() => addToCart(course)}
+              className="flex-1 bg-orange-500 text-white py-2 rounded">
+              Add To Cart
+            </button>
+            <button
+              onClick={() => navigate(`/course/${course.id}`)}
+              className="flex-1 bg-orange-50 text-orange-500 py-2 rounded">
+              Course Detail
+            </button>
           </div>
         </div>
       </div>
